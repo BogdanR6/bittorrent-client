@@ -1,4 +1,4 @@
-package peers
+package peer
 
 import (
 	"encoding/binary"
@@ -8,7 +8,7 @@ import (
 )
 
 // Peers encodes connection information for a peer
-type Peers struct {
+type Peer struct {
 	IP   net.IP
 	Port uint16
 }
@@ -18,14 +18,14 @@ type Peers struct {
 // -> 4 bytes: the peer's IP address
 // -> 2 bytes: the port in Big Endian representation
 // Unmarshal parses peer IP addresses and ports from a buffer.
-func Unmarshal(peersInfoBlobs []byte) ([]Peers, error) {
+func Unmarshal(peersInfoBlobs []byte) ([]Peer, error) {
 	const infoBlobSize = 6 // 4 for IP, 2 for port
 	if len(peersInfoBlobs)%infoBlobSize != 0 {
 		err := fmt.Errorf("Received malformed peers")
 		return nil, err
 	}
 	infoBlobsCount := len(peersInfoBlobs) / infoBlobSize
-	peersInfos := make([]Peers, infoBlobsCount)
+	peersInfos := make([]Peer, infoBlobsCount)
 	for i := range infoBlobsCount {
 		offset := i * infoBlobSize
 
@@ -37,6 +37,6 @@ func Unmarshal(peersInfoBlobs []byte) ([]Peers, error) {
 	return peersInfos, nil
 }
 
-func (p Peers) String() string {
+func (p Peer) String() string {
 	return net.JoinHostPort(p.IP.String(), strconv.Itoa(int(p.Port)))
 }

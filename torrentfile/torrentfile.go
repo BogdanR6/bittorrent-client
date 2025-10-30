@@ -5,7 +5,11 @@ import (
 	"os"
 
 	"github.com/BogdanR6/bittorrent/bencode"
+	"github.com/BogdanR6/bittorrent/p2p"
 )
+
+// Port to listen on
+const Port uint16 = 6881
 
 // TorrentFile represents a parsed .torrent file with decoded metadata.
 // This is the main structure used throughout the client after parsing.
@@ -40,6 +44,7 @@ func (t *TorrentFile) DownloadToFile(path string) error {
 		Length:      t.Length,
 		Name:        t.Name,
 	}
+
 	buf, err := torrent.Download()
 	if err != nil {
 		return err

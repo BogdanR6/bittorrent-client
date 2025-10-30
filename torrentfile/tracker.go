@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/BogdanR6/bittorrent/bencode"
-	"github.com/BogdanR6/bittorrent/peers"
+	"github.com/BogdanR6/bittorrent/peer"
 )
 
 type bencodeTrackerResp struct {
@@ -43,7 +43,7 @@ func (t *TorrentFile) buildTrackerURL(peerID [20]byte, port uint16) (string, err
 	return baseURL.String(), nil
 }
 
-func (t *TorrentFile) requestPeers(peerID [20]byte, port uint16) ([]peers.Peers, error) {
+func (t *TorrentFile) requestPeers(peerID [20]byte, port uint16) ([]peer.Peer, error) {
 	url, err := t.buildTrackerURL(peerID, port)
 	if err != nil {
 		return nil, err
@@ -62,5 +62,5 @@ func (t *TorrentFile) requestPeers(peerID [20]byte, port uint16) ([]peers.Peers,
 		return nil, err
 	}
 
-	return peers.Unmarshal([]byte(trackerResp.Peers))
+	return peer.Unmarshal([]byte(trackerResp.Peers))
 }
