@@ -32,7 +32,7 @@ func (bto bencodeTorrent) toTorrentFile() (TorrentFile, error) {
 		Announce:    bto.Announce,
 		InfoHash:    infoHash,
 		PieceHashes: picesHashes,
-		PieceLength: bto.Info.Length,
+		PieceLength: bto.Info.PieceLength,
 		Length:      bto.Info.Length,
 		Name:        bto.Info.Name,
 	}
